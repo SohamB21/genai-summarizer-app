@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Engine</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --primary: #FF6600;
+            --surface: #FFFFFF;
+            --text-dark: #000000;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#222 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: var(--text-light);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 5rem 1.5rem;
+            text-align: center; /* Centering text */
+        }
+
+        header {
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ─── Flash Messages ─── */
+        .flash {
+            background: #111;
+            border: 1px solid var(--primary);
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+        }
+
+        /* ─── Actions ─── */
+        .actions {
+            display: flex;
+            justify-content: center; /* Centering buttons */
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid var(--primary);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            border-color: #fff;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 102, 0, 0.1);
+        }
+
+        /* ─── Loading Bar ─── */
+        .loader {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            height: 2px;
+            background: #111;
+            margin: 0 auto 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-bar {
+            position: absolute;
+            height: 100%;
+            background: var(--primary);
+            width: 30%;
+            animation: slide 1.5s infinite linear;
+        }
+
+        @keyframes slide {
+            from { left: -30%; }
+            to { left: 100%; }
+        }
+
+        .is-loading .loader { display: block; }
+        .is-loading .actions { opacity: 0.3; pointer-events: none; }
+
+        /* ─── Cards ─── */
+        .summary-card {
+            background: var(--surface);
+            color: var(--text-dark);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: left; /* Keep content left-aligned for readability */
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--primary);
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card-body {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #000;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 2px;
+        }
+
+        .card-link:hover {
+            color: var(--primary);
+        }
+
+        /* ─── Empty ─── */
+        .empty {
+            padding: 4rem 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: #444;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 4rem 0;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: #444;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 3rem 1rem; }
+            h1 { font-size: 2.25rem; }
+            .actions { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body id="app-body">
+
+    <div class="container">
+        <header>
+            <h1>Intelligence Engine</h1>
+            <div class="tagline">Drive Analyzer</div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="loader"><div class="loader-bar"></div></div>
+
+        <div class="actions">
+            <a href="/summarize" class="btn btn-primary" onclick="document.getElementById('app-body').classList.add('is-loading')">
+                Run Extraction
+            </a>
+            
+            {% if summaries %}
+            <a href="/download/csv" class="btn btn-secondary">Export CSV</a>
+            <a href="/download/pdf" class="btn btn-secondary">Export PDF</a>
+            {% endif %}
+        </div>
+
+        <div class="results">
+            {% if summaries %}
+                {% for item in summaries %}
+                    <div class="summary-card">
+                        <div class="card-meta">Index // {{ loop.index }}</div>
+                        <div class="card-title">{{ item.file_name }}</div>
+                        <div class="card-body">
+                            {{ item.summary }}
+                        </div>
+                        {% if item.drive_link and item.drive_link != '#' %}
+                        <a href="{{ item.drive_link }}" target="_blank" class="card-link">Access Document</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty">
+                </div>
+            {% endif %}
+        </div>
+
+        <footer>
+        </footer>
+    </div>
+
+</body>
+</html>
